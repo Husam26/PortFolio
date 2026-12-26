@@ -596,3 +596,158 @@ button[aria-pressed="true"] .rail:after {
     }
   }
 }
+.resume,
+.cvBar,
+.cvBar span,
+.contacts {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.resume {
+  font-weight: 700;
+  white-space: nowrap;
+  padding: 12px 0;
+}
+.resume:hover,
+.cvBar button:hover {
+  color: var(--accent);
+}
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+body:has(dialog[open]) main :not(dialog, dialog *) {
+  animation-play-state: paused !important;
+}
+:focus-visible {
+  outline: 3px solid #846eff;
+  outline-offset: 4px;
+}
+dialog::backdrop {
+  background: #13102999;
+}
+dialog.preview {
+  width: min(94vw, 850px);
+  max-width: 96vw;
+  max-height: 92dvh;
+  overflow: hidden;
+  box-shadow: 0 24px 96px #110a3044;
+  background: white;
+  text-align: left;
+  text-transform: none;
+  letter-spacing: normal;
+  font-weight: 500;
+}
+.preview[open] {
+  display: flex;
+  flex-direction: column;
+}
+.cvBar {
+  background: #efecff;
+  padding: 10px 20px;
+  justify-content: space-between;
+  color: var(--accent);
+  border-bottom: var(--line);
+}
+.cvBar svg {
+  font-size: 20px;
+}
+.cvBar button {
+  display: grid;
+  place-items: center;
+  background: white;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  color: var(--ink);
+}
+.sheet {
+  padding: clamp(20px, 4vw, 50px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  font-size: 15px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.sheet:focus-visible {
+  outline-offset: -3px;
+}
+.sheet h3 {
+  margin: 0;
+  font-size: clamp(25px, 4vw, 38px);
+  line-height: 1.25;
+}
+.sheet p,
+.sheet li {
+  margin: 5px 0;
+  font-size: inherit;
+  color: #413d51;
+}
+.sheet ul {
+  padding-left: 1.25em;
+  margin: 0.6em 0;
+}
+.sheet li::marker {
+  color: var(--accent);
+}
+.sheet h4 {
+  margin: 24px 0 10px;
+  padding-bottom: 6px;
+  color: var(--accent);
+  border-bottom: var(--line);
+  font-size: 16px;
+}
+.contacts {
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  color: #4934cd;
+  font-weight: 700;
+}
+.contacts a:hover {
+  text-decoration: underline;
+}
+.entry {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin-top: 16px;
+}
+.entry small {
+  font-weight: 700;
+  color: #544887;
+}
+@media (max-width: 520px) {
+  .actions {
+    gap: 18px;
+  }
+  .actions .primary,
+  .resume {
+    font-size: 14px;
+  }
+  .preview .sheet {
+    font-size: 14px;
+  }
+  .actions .primary {
+    padding: 14px 16px;
+  }
+  .cvBar {
+    padding: 8px 14px;
+  }
+}
+@media (max-width: 360px) {
+  .actions {
+    gap: 12px;
+  }
+  .actions .primary {
+    padding: 13px 12px;
+    gap: 6px;
+  }
+  .resume {
+    gap: 5px;
+  }
+}
+.copy .sheet p {
+  width: 100%;
+  max-width: none;
+}

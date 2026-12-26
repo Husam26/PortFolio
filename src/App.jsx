@@ -7,7 +7,6 @@ import {
   FiArrowDownRight,
   FiArrowUp,
   FiArrowDown,
-  FiDownload,
   FiMail,
   FiMenu,
   FiX,
@@ -17,6 +16,8 @@ import { FaGithub, FaLinkedinIn } from "react-icons/fa6";
 import "@fontsource-variable/manrope/index.css";
 import "@fontsource/ibm-plex-mono/latin-500.css";
 
+import Resume from "./Resume";
+const linkedin = "https://www.linkedin.com/in/mohd-husamuddin-7b7a77339/";
 const email = "mailto:mohdhusamuddin2005@gmail.com";
 const github = "https://github.com/Husam26";
 const projects = [
@@ -77,7 +78,9 @@ function Links() {
         <FaGithub />
       </a>
       <a
-        href="https://www.linkedin.com/in/mohdhusamuddin/"
+        href={linkedin}
+        target="_blank"
+        rel="noopener noreferrer"
         aria-label="LinkedIn"
       >
         <FaLinkedinIn />
@@ -140,13 +143,7 @@ function Hero({ paused, onToggle }) {
             <a className="pill primary" href="#work">
               View work <FiArrowDownRight />
             </a>
-            <a
-              className="resume"
-              href="/resume.pdf"
-              download="Mohd_Husamuddin_Resume.pdf"
-            >
-              <FiDownload /> Resume
-            </a>
+            <Resume linkedin={linkedin} github={github} email={email} />
           </div>
         </div>
         <Deck paused={paused} onToggle={onToggle} />
