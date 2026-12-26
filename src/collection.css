@@ -1,0 +1,598 @@
+html {
+  overflow-x: clip;
+}
+.bleed {
+  margin-inline: calc(50% - 50vw);
+  padding-inline: calc(50vw - 50%);
+  background: #191728;
+  color: #faf9ff;
+}
+.sectionLine {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 3vw;
+}
+.sectionLine:before {
+  content: "";
+  height: 1px;
+  background: currentColor;
+  opacity: 0.28;
+  flex: 1;
+  order: 1;
+}
+.sectionLine span:last-child {
+  order: 2;
+}
+section h2 {
+  font-size: clamp(46px, 6.5vw, 108px);
+  margin-bottom: 0.72em;
+}
+.shelf,
+.job,
+.bio {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6%;
+  align-items: center;
+}
+.artwork {
+  width: 100%;
+  padding: 5% 0;
+  text-align: left;
+  container-type: inline-size;
+}
+.album {
+  position: relative;
+  width: 72%;
+  aspect-ratio: 1;
+  --cover: #aa9cff;
+  --print: #3927bd;
+  transform: rotate(-6deg);
+  margin-left: 3%;
+  transition: transform 0.6s;
+}
+.vol1 {
+  --cover: #ffeb63;
+  --print: #24203b;
+}
+.vol2 {
+  --cover: #95ebd7;
+  --print: #115343;
+}
+.artwork:hover .album {
+  transform: rotate(-2deg);
+}
+.wax {
+  position: absolute;
+  inset: 2%;
+  border-radius: 50%;
+  background:
+    repeating-radial-gradient(#ffffff0d 0 1px, #0001 2px 4px),
+    conic-gradient(
+      #0a0813,
+      #444150,
+      #13101f 29%,
+      #090711 46%,
+      #494658 65%,
+      #080617 80%,
+      #0a0813
+    );
+  box-shadow: 0 2cqw 4cqw #20194044;
+  translate: 34% 0;
+  animation: turn 10s infinite linear;
+  transition: translate 0.55s;
+}
+.wax span {
+  position: absolute;
+  inset: 29%;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 17cqw;
+  background: var(--cover);
+  color: var(--print);
+}
+.artwork:hover .wax {
+  translate: 41% 0;
+}
+.jacket {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 5%;
+  justify-content: space-between;
+  background:
+    linear-gradient(90deg, #0002, transparent 1%, #ffffff26 2%, transparent 4%),
+    var(--cover);
+  color: var(--print);
+  box-shadow:
+    0 2cqw 4cqw #2517533b,
+    inset 0 0 0 1px #0002;
+  border-radius: 1%;
+  animation: sleeve 0.52s ease-out;
+}
+.stamp {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font: 500 2.5cqw "IBM Plex Mono";
+}
+.jacket strong {
+  font-size: 8.9cqw;
+  line-height: 0.95;
+  letter-spacing: -0.065em;
+  font-weight: 800;
+}
+.jacket svg {
+  height: 74%;
+  fill: currentColor;
+  overflow: visible;
+}
+.flower,
+.pulseLine {
+  transform-origin: center;
+}
+.flower {
+  animation: turn 22s linear infinite;
+}
+.coin {
+  animation: bob 2s ease-in-out infinite alternate;
+  animation-delay: calc(-0.37s * var(--k));
+}
+.pulseLine {
+  animation: wave 1.8s ease-in-out infinite alternate;
+  animation-delay: calc(-0.39s * var(--k));
+}
+@keyframes bob {
+  to {
+    transform: translateX(-18px);
+  }
+}
+@keyframes sleeve {
+  from {
+    transform: translateX(6%) rotate(4deg);
+  }
+}
+@keyframes wave {
+  from {
+    transform: scaleY(0.23);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+.track {
+  display: flex;
+  align-items: center;
+  gap: 1.5vw;
+  text-align: left;
+  width: 100%;
+  padding: 1.3em 0;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  font-size: clamp(19px, 2vw, 34px);
+  border-bottom: var(--line);
+}
+.track:first-child {
+  border-top: var(--line);
+}
+.track small {
+  margin-left: auto;
+  font-size: clamp(9px, 0.77vw, 13px);
+}
+.track > span {
+  width: 30px;
+}
+.track[aria-pressed="true"],
+.track:hover {
+  color: var(--accent);
+}
+.blurb {
+  animation: bloom 0.45s ease-out;
+}
+.blurb p {
+  margin: 1.5em 0;
+  min-height: 3.24em;
+}
+.blurb button {
+  display: flex;
+  align-items: center;
+}
+.bars {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 25px;
+  gap: 2px;
+}
+.bars b {
+  display: block;
+  flex: 1;
+  height: var(--peak);
+  background: currentColor;
+  border-radius: 20px;
+  animation: wave 1.15s infinite alternate ease-in-out;
+  animation-delay: calc(-0.31s * var(--k));
+}
+#experience h2 span,
+.job small {
+  color: #ffeb64;
+}
+.job {
+  grid-template-columns: 40% 1fr;
+  gap: 9%;
+  border-top: 1px solid #ffffff38;
+  padding: 5vw 0;
+}
+.job:last-child {
+  padding-bottom: 0;
+}
+.job h3 {
+  color: white;
+  font-size: clamp(28px, 3.2vw, 60px);
+}
+.job p {
+  color: #cdc9df;
+  font-size: clamp(16px, 1.18vw, 21px);
+  margin: 1.3em 0;
+}
+.job .tools {
+  color: #c2b9ff;
+}
+.tapeBox {
+  container-type: inline-size;
+  padding: 0 4%;
+}
+.tape {
+  aspect-ratio: 1.57;
+  position: relative;
+  border: 1cqw solid #16151c;
+  border-radius: 5cqw;
+  transform: rotate(-6deg);
+  background: linear-gradient(140deg, #625e73, #282633 62%);
+  box-shadow:
+    inset 0 0 0 0.55cqw #817e94,
+    0 1.3cqw #080710,
+    0 4cqw 6cqw #0006;
+  transition: transform 0.6s;
+  --tint: #ffe960;
+  color: #191728;
+}
+.job:last-child .tape {
+  --tint: #b3a1ff;
+  transform: rotate(5deg);
+}
+.job:hover .tape {
+  transform: rotate(0deg);
+}
+.tape:before {
+  content: "";
+  position: absolute;
+  inset: 8% 6% 20%;
+  border-radius: 3cqw;
+  background: linear-gradient(
+    #fffbee 0 32%,
+    #20202c 32% 35%,
+    var(--tint) 35% 84%,
+    #20202c 84% 88%,
+    var(--tint) 88%
+  );
+}
+.tapeLabel,
+.tapeFoot,
+.tapeWindow,
+.tapeEdge {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.tapeLabel {
+  inset: 8% 10% 69%;
+  font-size: 5cqw;
+  font-weight: 800;
+  letter-spacing: -0.05em;
+}
+.tapeLabel strong {
+  background: #1a1827;
+  color: white;
+  padding: 0 1.5cqw;
+  border-radius: 1cqw;
+}
+.tapeLabel span {
+  font-size: 4cqw;
+  font-style: italic;
+}
+.tapeWindow {
+  inset: 37% 17% 35%;
+  background: #252330;
+  border-radius: 16cqw;
+  padding: 1.5cqw;
+  box-shadow: inset 0 0.8cqw 1cqw #09080f;
+}
+.tapeWindow div {
+  width: 14cqw;
+  aspect-ratio: 1;
+  background: repeating-conic-gradient(#fdfae7 0 28deg, #262338 28deg 60deg);
+  border-radius: 50%;
+  border: 2cqw solid #faf7e8;
+  animation: turn 4.5s linear infinite;
+  display: grid;
+  place-items: center;
+}
+.tapeWindow div:before {
+  content: "";
+  background: #191728;
+  width: 60%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+.tapeWindow span {
+  width: 42%;
+  height: 64%;
+  background:
+    radial-gradient(circle at -22% 50%, #100f19 42%, transparent 43%),
+    radial-gradient(circle at 112% 50%, #100f19 32%, transparent 33%), #aaa5b7;
+  border-radius: 1cqw;
+  box-shadow: inset 0 0.6cqw 0.7cqw #0006;
+}
+.tapeFoot {
+  bottom: 21%;
+  width: 100%;
+  justify-content: center;
+  font: 500 2.2cqw "IBM Plex Mono";
+}
+.tapeEdge {
+  inset: 83% 18% 0;
+  clip-path: polygon(6% 0, 94% 0, 100% 100%, 0 100%);
+  background:
+    radial-gradient(circle at 15%, #100f17 4%, transparent 5%),
+    radial-gradient(circle at 85%, #100f17 4%, transparent 5%),
+    repeating-linear-gradient(#494653 0 2px, #353441 2px 4px);
+}
+.bio p + p {
+  margin-top: 1em;
+}
+.mixer {
+  background: #dcd6ff;
+  border-radius: 28px;
+  padding: 8%;
+  border: 1px solid #c4b9fc;
+  box-shadow: 0 6px #b8adf7;
+}
+.channels {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2%;
+  margin: 3vw 0;
+}
+.channels button {
+  font-size: clamp(11px, 1.05vw, 18px);
+  font-weight: 800;
+}
+.channels button[aria-pressed="true"] {
+  color: #4931d7;
+}
+.rail {
+  display: block;
+  height: clamp(90px, 9vw, 170px);
+  margin: 0 auto 16px;
+  position: relative;
+  width: 46px;
+  background:
+    linear-gradient(90deg, transparent 43%, #191728 43% 57%, transparent 57%),
+    linear-gradient(90deg, transparent 16%, #dcd6ff 16% 84%, transparent 84%),
+    repeating-linear-gradient(#8172ba 0 1px, transparent 1px 10%);
+}
+.rail:after {
+  content: "";
+  position: absolute;
+  inset: 65% 9% auto;
+  height: 30%;
+  background: linear-gradient(#35314c 46%, white 46% 54%, #171628 54%);
+  border-radius: 5px;
+  box-shadow: 0 4px 5px #22194040;
+  transition: top 0.45s;
+}
+button[aria-pressed="true"] .rail:after {
+  top: 5%;
+  background: linear-gradient(#ffed67 46%, black 46% 54%, #ffed67 54%);
+}
+.readout {
+  background: #1a1828;
+  color: #fff;
+  border-radius: 16px;
+  padding: 6%;
+  min-height: 175px;
+  animation: bloom 0.4s;
+}
+.readout strong {
+  color: #ffeb64;
+}
+.readout p {
+  margin-top: 10px;
+  font-size: 15px;
+  color: #ebe8fb;
+}
+@keyframes bloom {
+  from {
+    translate: 0 8px;
+  }
+}
+#contact {
+  background: var(--accent);
+  text-align: center;
+}
+#contact > a {
+  margin-inline: auto;
+}
+#contact > a svg,
+#contact a:hover {
+  color: #ffec69;
+}
+#contact > a svg {
+  transition: transform 0.45s;
+}
+#contact > a:hover svg {
+  transform: rotate(45deg);
+}
+#contact > a:nth-of-type(2) {
+  margin-bottom: 4vw;
+}
+#contact > .bars {
+  height: clamp(90px, 12vw, 195px);
+  color: #ffec69;
+  gap: 0.3vw;
+  margin-bottom: 4vw;
+}
+#contact > .bars b {
+  animation-duration: 2.4s;
+}
+#contact .base {
+  border-color: #ffffff60;
+}
+#contact button:hover {
+  color: #ffec69;
+}
+@media (max-width: 980px) {
+  .track small {
+    display: none;
+  }
+  .bio {
+    grid-template-columns: 40% 54%;
+  }
+  .mixer {
+    padding: 6%;
+  }
+  .job {
+    gap: 6%;
+  }
+}
+@media (max-width: 740px) {
+  .sectionLine {
+    font-size: 10px;
+    margin-bottom: 26px;
+    gap: 8px;
+  }
+  .shelf,
+  .job,
+  .bio {
+    grid-template-columns: 100%;
+    gap: 32px;
+  }
+  .artwork,
+  .tapeBox {
+    max-width: 420px;
+    margin: auto;
+  }
+  .track {
+    padding: 18px 0;
+    gap: 12px;
+  }
+  .track small {
+    display: block;
+  }
+  .blurb p {
+    min-height: 0;
+  }
+  .job {
+    padding: 50px 0 36px;
+  }
+  .tapeBox {
+    width: 90%;
+  }
+  .channels {
+    margin: 28px 0;
+  }
+  .mixer {
+    padding: 6% 4%;
+  }
+  .readout {
+    min-height: 0;
+  }
+  #contact .base {
+    gap: 12px;
+  }
+  #contact .base .micro {
+    font-size: 9px;
+    letter-spacing: 0;
+    gap: 2px;
+  }
+  #contact .links {
+    gap: 12px;
+  }
+  #contact > .bars {
+    gap: 1.5px;
+  }
+  #contact > a:nth-of-type(2) {
+    margin-bottom: 32px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wax {
+    animation-duration: 16s;
+  }
+  .tapeWindow div {
+    animation-duration: 8s;
+  }
+  .bars b {
+    animation-duration: 2s;
+  }
+  .jacket,
+  .blurb,
+  .readout {
+    animation: none;
+  }
+}
+.rail:before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  right: -5%;
+  width: 10%;
+  height: 90%;
+  background: repeating-linear-gradient(
+    to top,
+    #5341cd 0 4px,
+    transparent 4px 6px
+  );
+  transform-origin: bottom;
+  animation: wave 2.3s ease-in-out alternate infinite;
+  opacity: 0.38;
+}
+.channels button:nth-child(2n) .rail:before {
+  animation-delay: -1.4s;
+}
+.channels button:nth-child(3) .rail:before {
+  animation-delay: -0.8s;
+}
+.channels button[aria-pressed="true"] .rail:before {
+  opacity: 1;
+  background: repeating-linear-gradient(
+    to top,
+    #27187c 0 4px,
+    transparent 4px 6px
+  );
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .job .tapeBox,
+    .album .wax {
+      animation-range: entry 0% entry 90%;
+    }
+    .job .tapeBox {
+      animation: unpack linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
+    }
+    @keyframes unpack {
+      from {
+        translate: -7% 4%;
+        rotate: -10deg;
+      }
+    }
+  }
+}
